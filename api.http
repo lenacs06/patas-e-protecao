@@ -1,0 +1,61 @@
+@api = http://localhost:3000/api
+
+### Health check
+GET {{api}}/health
+
+### Listar pessoas (doadores/adotantes)
+GET {{api}}/pessoas
+
+### Cadastrar pessoa (espera 201)
+POST {{api}}/pessoas
+Content-Type: application/json
+
+{
+  "nome": "Beatriz Ramos",
+  "cpf": "333.444.555-66",
+  "email": "beatriz@exemplo.com",
+  "telefone": "(11) 99999-3333"
+}
+
+### Cadastrar pessoa com CPF duplicado (espera 409)
+POST {{api}}/pessoas
+Content-Type: application/json
+
+{
+  "nome": "Beatriz Duplicada",
+  "cpf": "333.444.555-66",
+  "email": "outra@exemplo.com"
+}
+
+### Listar animais disponíveis
+GET {{api}}/animais?status=disponivel
+
+### Cadastrar novo animal (espera 201)
+POST {{api}}/animais
+Content-Type: application/json
+
+{
+  "nome": "Luna",
+  "especie": "gato",
+  "porte": "pequeno"
+}
+
+### Listar insumos e saldo em estoque
+GET {{api}}/insumos
+
+### Listar doações registradas
+GET {{api}}/doacoes
+
+### Registrar doação de insumos (espera 201 e soma no estoque)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+  "id_pessoa": 1,
+  "data_doacao": "2026-11-26",
+  "descricao": "Doação de ração para cães e areia sanitária",
+  "itens": [
+    { "id_insumo": 1, "quantidade": 3 },
+    { "id_insumo": 4, "quantidade": 4 }
+  ]
+}
