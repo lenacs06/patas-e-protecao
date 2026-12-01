@@ -1,16 +1,16 @@
 // Funções de apoio usadas por todas as telas.
 
 // Cria um elemento HTML. Exemplo: el("li", { class: "cartao" }, "Ana Souza")
-
 // Os textos entram como texto puro (como em textContent): nunca são interpretados como HTML.
 export function el(tag, atributos = {}, ...filhos) {
   const elemento = document.createElement(tag);
   for (const [nome, valor] of Object.entries(atributos)) {
     if (nome.startsWith("on")) {
-      elemento.addEventListener(nome.slice(2), valor); // onclick vira
-      addEventListener("click");
-    } else {
-      elemento.setAttribute(nome, valor);
+      if (typeof valor === "function") {
+        elemento.addEventListener(nome.slice(2), valor);
+      }
+    } else if (valor !== false && valor !== null && valor !== undefined) {
+      elemento.setAttribute(nome, valor === true ? "" : valor);
     }
   }
   elemento.append(...filhos.filter((filho) => filho !== null && filho !== undefined));
