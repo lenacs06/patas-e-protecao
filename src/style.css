@@ -1,292 +1,358 @@
+/* ConectaDoa · estilos 
+   Mobile-first: as regras sem @media valem para o celular. 
+   Os @media (min-width) acrescentam o layout para telas maiores. */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --cor-primaria: #162c54;
+  --cor-destaque: #2563af;
+  --cor-texto: #1f2933;
+  --cor-suave: #5f6b7a;
+  --cor-borda: #d5dbe3;
+  --cor-fundo: #f5f7fa;
+  --cor-cartao: #ffffff;
+  --cor-sucesso: #1d6b3a;
+  --cor-sucesso-fundo: #e6f4ea;
+  --cor-erro: #a32020;
+  --cor-erro-fundo: #fdecec;
+  --raio: 8px;
+  --espaco: 16px;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Garante que o atributo hidden esconda mesmo os elementos com display definido no CSS */
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  line-height: 1.5;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 1.5rem;
+  margin: 0 0 var(--espaco);
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: 1.125rem;
+  margin: 0 0 12px;
 }
-p {
+
+/* Topo e navegação */
+.topo {
+  background: var(--cor-primaria);
+  padding: 12px var(--espaco);
+}
+
+.marca {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+nav a {
+  color: #cfdaea;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+nav a[aria-current="page"] {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+main {
+  padding: var(--espaco);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rodape {
+  color: var(--cor-suave);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: var(--espaco);
+}
+
+/* Cartões e listas */
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco);
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lista .cartao {
+  display: grid;
+  gap: 4px;
+  align-content: start; /* conteúdo no topo, mesmo quando o cartão é mais alto */
+}
+
+.detalhe,
+.opcional,
+.resumo {
+  color: var(--cor-suave);
+}
+
+.opcional {
+  font-size: 0.875rem;
+}
+
+.estado {
+  color: var(--cor-suave);
+  padding: var(--espaco);
+  text-align: center;
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+/* Formulários: cada label envolve o seu campo, um embaixo do outro */
+form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Borda vermelha só depois que o usuário mexeu no campo ou tentou enviar */
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--cor-erro);
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 12px;
+  margin: 0 0 12px;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+/* Botões */
+button,
+.botao {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px; /* área de toque confortável no celular */
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.secundario {
+  background: #fff;
+  color: var(--cor-primaria);
+}
+
+button.perigo {
+  background: #fff;
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Mensagens de sucesso e de erro */
+.mensagem {
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+
+.mensagem.sucesso {
+  color: var(--cor-sucesso);
+  background: var(--cor-sucesso-fundo);
+}
+
+.mensagem.erro {
+  color: var(--cor-erro);
+  background: var(--cor-erro-fundo);
+}
+
+/* Itens da doação: no celular, item em cima e quantidade e botão embaixo */
+.linha-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  align-items: end;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.linha-item label:first-child {
+  grid-column: 1 / -1;
+}
+
+.linha-item button {
+  margin-bottom: 12px;
+}
+
+/* Listagem de doações */
+.titulo-tela {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.titulo-tela h1 {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
-  }
-}
-
-#app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+.doacao-topo {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.doacao-topo time {
+  color: var(--cor-suave);
+  white-space: nowrap;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
+.itens {
   list-style: none;
   padding: 0;
-  display: flex;
+  margin: 8px 0 0;
+}
+
+.itens li {
+  display: grid;
+  grid-template-columns: 3ch 1fr auto;
   gap: 8px;
-  margin: 32px 0 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--cor-borda);
+}
 
-  .logo {
-    height: 18px;
-  }
+.qtd {
+  font-weight: 700;
+  text-align: right;
+}
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
+.unidade {
+  color: var(--cor-suave);
+  font-size: 0.875rem;
+}
+
+.observacao {
+  color: var(--cor-suave);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+/* A partir de 720px: duas colunas nas listas e itens da doação em uma linha só */
+@media (min-width: 720px) {
+  .topo {
     display: flex;
-    padding: 6px 12px;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
+    justify-content: space-between;
   }
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+  nav {
+    margin-top: 0;
+  }
 
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
+  .lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
+  .linha-item {
+    grid-template-columns: 1fr 140px auto;
+  }
+
+  .linha-item label:first-child {
+    grid-column: auto;
+  }
+
+  .formulario-doacao {
+    max-width: 720px;
   }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+/* A partir de 960px: formulário ao lado da lista de doadores */
+@media (min-width: 960px) {
+  .layout-doadores {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .layout-doadores .lista {
+    grid-template-columns: 1fr;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
