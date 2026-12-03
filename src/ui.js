@@ -24,6 +24,8 @@ export function mostrarMensagem(caixa, texto, tipo = "sucesso") {
   caixa.hidden = false;
 }
 
+export const mensagem = mostrarMensagem;
+
 export function esconderMensagem(caixa) {
   caixa.hidden = true;
 }

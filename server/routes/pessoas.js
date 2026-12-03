@@ -79,7 +79,7 @@ router.delete("/:id", async (req, res) => {
     }
     res.status(204).end();
   } catch (e) {
-    if (e.code === "ER_ROW_IS_REFERENCED_2") {
+    if (e.code === "ER_ROW_IS_REFERENCED_2" || e.errno === 1451) {
       return res.status(409).json({ erro: "Pessoa possui doações ou adoções vinculadas" });
     }
     throw e;

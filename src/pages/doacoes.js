@@ -1,39 +1,43 @@
+import { listarDoacoes, listarDoadores, listarItens, registrarDoacao } from "../api.js";
 import { el, esconderMensagem, estado, formatarData, hoje, mostrarMensagem } from "../ui.js";
+
+const obterIdPessoa = (doador) => doador.id_pessoa ?? doador.id ?? doador.id_doador;
+const obterIdInsumo = (item) => item.id_insumo ?? item.id ?? item.id_item;
+
 // Tela: registrar doação
 export async function telaNovaDoacao(app) {
-  app.innerHTML = ` 
-<h1>Registrar doação</h1> 
-<form id="form-doacao" class="cartao formulario-doacao"> 
-<label> 
-Doador 
-<select name="id_doador" required> 
-<option value="">Carregando...</option> 
-</select> 
-</label> 
-<label> 
-
-        Data da doação 
-        <input name="data_doacao" type="date" required /> 
-      </label> 
-      <label> 
-        Observação <span class="opcional">(opcional)</span> 
-        <textarea name="observacao" maxlength="255" rows="2"></textarea> 
-      </label> 
-      <fieldset> 
-        <legend>Itens doados</legend> 
-        <div id="linhas-itens"></div> 
-        <button type="button" id="adicionar-item" class="secundario">+ Adicionar item</button> 
-      </fieldset> 
-      <div class="acoes"> 
-        <button type="submit">Registrar doação</button> 
-        <a href="#/doacoes">Ver doações registradas</a> 
-      </div> 
-      <p id="msg" class="mensagem" role="status" hidden></p> 
-    </form> 
+  app.innerHTML = `
+    <h1>Registrar doação</h1>
+    <form id="form-doacao" class="cartao formulario-doacao">
+      <label>
+        Doador
+        <select name="id_pessoa" required>
+          <option value="">Carregando...</option>
+        </select>
+      </label>
+      <label>
+        Data da doação
+        <input name="data_doacao" type="date" required />
+      </label>
+      <label>
+        Descrição <span class="obrigatorio">(Obrigatório)</span>
+        <textarea name="descricao" maxlength="255" rows="2" required></textarea>
+      </label>
+      <fieldset>
+        <legend>Itens doados</legend>
+        <div id="linhas-itens"></div>
+        <button type="button" id="adicionar-item" class="secundario">+ Adicionar item</button>
+      </fieldset>
+      <div class="acoes">
+        <button type="submit">Registrar doação</button>
+        <a href="#/doacoes">Ver doações registradas</a>
+      </div>
+      <p id="msg" class="mensagem" role="status" hidden></p>
+    </form>
   `;
 
   const form = app.querySelector("#form-doacao");
-  const selectDoador = form.elements.id_doador;
+  const selectDoador = form.elements.id_pessoa;
   const linhasItens = app.querySelector("#linhas-itens");
   const botaoSalvar = form.querySelector('button[type="submit"]');
   const msg = app.querySelector("#msg");
@@ -45,12 +49,13 @@ Doador
   function adicionarLinha() {
     const grupos = new Map();
     for (const item of catalogo) {
+      const idInsumo = obterIdInsumo(item);
       if (!grupos.has(item.categoria)) {
         grupos.set(item.categoria, el("optgroup", { label: item.categoria }));
       }
       grupos
         .get(item.categoria)
-        .append(el("option", { value: item.id_item }, `${item.nome} (${item.unidade})`));
+        .append(el("option", { value: idInsumo }, `${item.nome} (${item.unidade})`));
     }
 
     const linha = el(
@@ -96,13 +101,12 @@ Doador
     evento.preventDefault();
     const linhas = [...linhasItens.querySelectorAll(".linha-item")];
 
-    // A API espera números inteiros: o valor dos campos é sempre texto, por isso o Number()
     const doacao = {
-      id_doador: Number(form.elements.id_doador.value),
+      id_pessoa: Number(form.elements.id_pessoa.value),
       data_doacao: form.elements.data_doacao.value,
-      observacao: form.elements.observacao.value.trim(),
+      descricao: form.elements.descricao.value.trim(),
       itens: linhas.map((linha) => ({
-        id_item: Number(linha.querySelector("select").value),
+        id_insumo: Number(linha.querySelector("select").value),
         quantidade: Number(linha.querySelector("input").value),
       })),
     };
@@ -111,9 +115,11 @@ Doador
     esconderMensagem(msg);
     try {
       const nova = await registrarDoacao(doacao);
+      const idDoacao = nova.id_doacao ?? nova.id ?? "";
+      const qtdItens = Array.isArray(nova.itens) ? nova.itens.length : doacao.itens.length;
       mostrarMensagem(
         msg,
-        `Doação nº ${nova.id_doacao} registrada com ${nova.itens.length} item(ns).`,
+        `Doação${idDoacao ? ` nº ${idDoacao}` : ""} registrada com ${qtdItens} item(ns).`,
       );
       form.reset();
       form.elements.data_doacao.value = hoje();
@@ -138,7 +144,7 @@ Doador
     }
     selectDoador.replaceChildren(
       el("option", { value: "" }, "Selecione o doador"),
-      ...doadores.map((doador) => el("option", { value: doador.id_doador }, doador.nome)),
+      ...doadores.map((doador) => el("option", { value: obterIdPessoa(doador) }, doador.nome)),
     );
     adicionarLinha();
   } catch (erro) {
@@ -149,14 +155,14 @@ Doador
 
 // Tela: listagem de doações
 export async function telaDoacoes(app) {
-  app.innerHTML = ` 
-    <div class="titulo-tela"> 
-      <h1>Doações</h1> 
-      <a class="botao" href="#/doacoes/nova">+ Registrar doação</a> 
-    </div> 
-    <p id="resumo" class="resumo"></p> 
-    <p id="msg" class="mensagem" role="status" hidden></p> 
-    <ul id="lista-doacoes" class="lista"></ul> 
+  app.innerHTML = `
+    <div class="titulo-tela">
+      <h1>Doações</h1>
+      <a class="botao" href="#/doacoes/nova">+ Registrar doação</a>
+    </div>
+    <p id="resumo" class="resumo"></p>
+    <p id="msg" class="mensagem" role="status" hidden></p>
+    <ul id="lista-doacoes" class="lista"></ul>
   `;
 
   const lista = app.querySelector("#lista-doacoes");
@@ -179,19 +185,23 @@ export async function telaDoacoes(app) {
 }
 
 function cartaoDoacao(doacao) {
+  const nomeDoador = doacao.doador?.nome ?? doacao.pessoa?.nome ?? doacao.nome_pessoa ?? "Doador";
+  const textoDescricao = doacao.descricao ?? doacao.observacao ?? "";
+  const itensDoacao = Array.isArray(doacao.itens) ? doacao.itens : [];
+
   return el(
     "li",
     { class: "cartao doacao" },
     el(
       "div",
       { class: "doacao-topo" },
-      el("strong", {}, doacao.doador.nome),
+      el("strong", {}, nomeDoador),
       el("time", { datetime: doacao.data_doacao }, formatarData(doacao.data_doacao)),
     ),
     el(
       "ul",
       { class: "itens" },
-      ...doacao.itens.map((item) =>
+      ...itensDoacao.map((item) =>
         el(
           "li",
           {},
@@ -201,6 +211,6 @@ function cartaoDoacao(doacao) {
         ),
       ),
     ),
-    doacao.observacao ? el("p", { class: "observacao" }, doacao.observacao) : null,
+    textoDescricao ? el("p", { class: "observacao" }, textoDescricao) : null,
   );
 }

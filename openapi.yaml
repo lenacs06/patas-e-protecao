@@ -1,0 +1,114 @@
+openapi: 3.0.3
+info:
+  title: Patas e Proteção API
+  version: 1.0.0
+  description: API do sistema de gestão de doações, insumos, pessoas e animais (SG-Patas).
+
+servers:
+  - url: http://localhost:3000/api
+
+security:
+  - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Login:
+      type: object
+      required: [email, senha]
+      properties:
+        email:
+          type: string
+          format: email
+          example: voluntario@exemplo.com
+        senha:
+          type: string
+          example: Joaninha123!
+
+paths:
+  /health:
+    get:
+      summary: Verifica status da API e do banco
+      security: []
+      responses:
+        "200":
+          description: API e banco operando normalmente
+        "500":
+          description: Erro de conexão com o banco
+
+  /auth/login:
+    post:
+      summary: Autentica um usuário e retorna um token JWT
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+      responses:
+        "200":
+          description: Login realizado com sucesso
+        "400":
+          description: E-mail ou senha não informados
+        "401":
+          description: E-mail ou senha inválidos
+
+  /pessoas:
+    get:
+      summary: Lista pessoas/doadores cadastrados
+      responses:
+        "200":
+          description: Lista de pessoas
+        "401":
+          description: Token ausente ou inválido
+    post:
+      summary: Cadastra uma nova pessoa/doador
+      responses:
+        "201":
+          description: Pessoa cadastrada
+        "400":
+          description: Dados inválidos
+        "401":
+          description: Token ausente ou inválido
+
+  /insumos:
+    get:
+      summary: Lista insumos cadastrados
+      responses:
+        "200":
+          description: Lista de insumos
+        "401":
+          description: Token ausente ou inválido
+
+  /doacoes:
+    get:
+      summary: Lista doações registradas
+      responses:
+        "200":
+          description: Lista de doações
+        "401":
+          description: Token ausente ou inválido
+    post:
+      summary: Registra uma nova doação
+      responses:
+        "201":
+          description: Doação registrada
+        "400":
+          description: "Dados inválidos, item inexistente"
+        "401":
+          description: Token ausente ou inválido
+
+  /animais:
+    get:
+      summary: Lista animais cadastrados
+      responses:
+        "200":
+          description: Lista de animais
+        "401":
+          description: Token ausente ou inválido

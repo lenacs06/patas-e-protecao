@@ -1,6 +1,9 @@
 SET NAMES utf8mb4;
 USE patas_e_protecao;
 
+INSERT INTO usuario (nome, email, senha_hash) VALUES
+  ('Voluntário Demo', 'voluntario@exemplo.com', '$2b$10$2Oj.80ikK/BOe9PRkQXJWOfXYts4qyxKEN.LrfPJ2UvmMnW2gwnoO');
+
 INSERT INTO Pessoa (nome, cpf, email, telefone) VALUES
   ('Ana Souza', '111.222.333-44', 'ana.souza@exemplo.com', '(11) 99999-1111'),
   ('Carlos Mendes', '222.333.444-55', 'carlos.mendes@exemplo.com', '(11) 99999-2222');
